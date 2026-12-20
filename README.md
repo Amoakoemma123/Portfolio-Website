@@ -36,9 +36,11 @@ Feel free to fork this repository and submit pull requests. Contributions are we
 ## Contact
 
 For any inquiries, you can reach me at:
-- **Email:** [amoakopuyol123@gmail.com]
+- **Email:** [contact@emmanuelamoako.com](mailto:contact@emmanuelamoako.com)
 - **LinkedIn:** [[Your LinkedIn Profile URL](https://www.linkedin.com/in/amoako-kwame-emmanuel-92b0a6225)]
 - **GitHub:** [[Your GitHub Profile URL](https://github.com/Amoakoemma123)]
+- **ORCID:** [0009-0004-3477-6832](https://orcid.org/0009-0004-3477-6832)
+- **Website:** [emmanuelamoako.com](https://emmanuelamoako.com)
 
 ---
 
