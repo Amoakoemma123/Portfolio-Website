@@ -262,6 +262,8 @@ main {
   background: var(--bg-gradient-onyx);
   border-radius: 20px;
 }
+.avatar-box picture { display: block; }
+.avatar-box img { height: auto; }
 .info-content .name {
   color: var(--white-2);
   font-size: var(--fs-3);

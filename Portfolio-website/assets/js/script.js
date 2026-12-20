@@ -235,3 +235,12 @@ projectEyeIcons3.forEach(icon => {
         window.open(githubLink3, '_blank');
     });
 });
+
+
+
+// register the service worker (offline support / installable app)
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("/sw.js").catch(function () { });
+  });
+}

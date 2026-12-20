@@ -63,6 +63,9 @@
     - favicon
   -->
   <link rel="shortcut icon" href="./assets/images/mazytech.ico.png" type="image/x-icon">
+  <link rel="apple-touch-icon" href="./assets/images/icons/apple-touch-icon.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <meta name="theme-color" content="#202022">
   <!--
     - custom css link
   -->
@@ -72,7 +75,9 @@
   -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap"></noscript>
 </head>
 
 <body>
@@ -87,7 +92,10 @@
       <div class="sidebar-info">
 
         <figure class="avatar-box">
-          <img src="./assets/images/mazy.jpg" alt="Emmanuel Kwame Amoako" width="100">
+          <picture>
+            <source type="image/webp" srcset="./assets/images/mazy-150.webp 150w, ./assets/images/mazy-300.webp 300w" sizes="(min-width: 1250px) 150px, (min-width: 580px) 120px, 100px">
+            <img src="./assets/images/mazy-300.jpg" srcset="./assets/images/mazy-150.jpg 150w, ./assets/images/mazy-300.jpg 300w" sizes="(min-width: 1250px) 150px, (min-width: 580px) 120px, 100px" alt="Emmanuel Kwame Amoako" width="100" height="101" fetchpriority="high">
+          </picture>
         </figure>
 
         <div class="info-content">
@@ -237,7 +245,7 @@
           <ul class="service-list">
             <li class="service-item">
               <div class="service-icon-box">
-                <img src="./assets/images/scripting.svg" alt="design icon" width="40">
+                <img src="./assets/images/scripting.svg" alt="Scripting icon" width="40" height="50">
               </div>
               <div class="service-content-box">
                 <h4 class="h4 service-item-title">Scripting</h4>
@@ -251,7 +259,7 @@
             </li>
             <li class="service-item">
               <div class="service-icon-box">
-                <img src="./assets/images/Incidentresponse.svg" alt="Web development icon" width="40">
+                <img src="./assets/images/Incidentresponse.svg" alt="Incident response icon" width="40" height="50">
               </div>
               <div class="service-content-box">
                 <h4 class="h4 service-item-title">Incident response</h4>
@@ -264,7 +272,7 @@
             </li>
             <li class="service-item">
               <div class="service-icon-box">
-                <img src="./assets/images/framework.svg" alt="mobile app icon" width="40">
+                <img src="./assets/images/framework.svg" alt="Controls and frameworks icon" width="40" height="50">
               </div>
               <div class="service-content-box">
                 <h4 class="h4 service-item-title">Controls and frameworks</h4>
@@ -278,7 +286,7 @@
             </li>
             <li class="service-item">
               <div class="service-icon-box">
-                <img src="./assets/images/network.svg" alt="camera icon" width="40">
+                <img src="./assets/images/network.svg" alt="Network security icon" width="40" height="50">
               </div>
               <div class="service-content-box">
                 <h4 class="h4 service-item-title">Network Security Control</h4>
