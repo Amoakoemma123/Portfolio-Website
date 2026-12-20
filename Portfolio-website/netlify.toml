@@ -1,0 +1,6 @@
+# Netlify configuration
+# The base directory is set to "Portfolio-website" in the Netlify UI, and the
+# publish path here is resolved relative to that base directory. The static
+# site (index.html and assets/) lives directly in this folder, so publish ".".
+[build]
+  publish = "."
