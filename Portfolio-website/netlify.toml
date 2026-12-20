@@ -1,6 +1,19 @@
-# Netlify configuration
-# The base directory is set to "Portfolio-website" in the Netlify UI, and the
-# publish path here is resolved relative to that base directory. The static
-# site (index.html and assets/) lives directly in this folder, so publish ".".
+# Netlify reads this file because the site's base directory is "Portfolio-website".
+# Paths here are relative to that base directory.
+
 [build]
+  # Static site: publish the base directory itself (not Portfolio-website/Portfolio-website)
   publish = "."
+  # No build step is needed; this overrides any build command set in the Netlify UI
+  command = "echo 'Static site - no build step'"
+
+# Serve the sitemap and robots.txt with the right content types
+[[headers]]
+  for = "/sitemap.xml"
+  [headers.values]
+    Content-Type = "application/xml; charset=utf-8"
+
+[[headers]]
+  for = "/robots.txt"
+  [headers.values]
+    Content-Type = "text/plain; charset=utf-8"
