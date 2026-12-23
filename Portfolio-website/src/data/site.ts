@@ -62,6 +62,7 @@ export const education = [
   { title: 'MSc Applied Data Science', when: '2026 – present', where: "University of L'Aquila (Università degli Studi dell'Aquila), Italy", points: [] },
   { title: 'BSc Information Technology, First Class Honours', when: '2021 – 2025', where: 'University of Energy and Natural Resources, Sunyani, Ghana', points: ['CGPA 3.78 / 4.0'] },
   { title: 'Senior High School', when: '2017 – 2020', where: 'Osei Tutu Senior High School, Akropong-Ashanti, Ghana', points: [] },
+  { title: 'Junior High School', when: 'Completed 2017', where: 'Pael Preparatory School, Dormaa-Ahenkro, Ghana', points: [] },
 ];
 
 export const work = [
