@@ -16,12 +16,12 @@ A tomato farmer who spots a sick plant needs a quick answer, and the nearest agr
 
 ## What I built
 
-- **Disease prediction:** in Crop Doctor, a farmer photographs or uploads a leaf. The photo goes to my ResNet50 model, hosted online, which covers 11 classes of tomato leaf. Past results are saved on the phone.
+- **Disease prediction:** in Crop Doctor, a farmer photographs or uploads a leaf. The photo goes to my ResNet50 model, which covers 11 classes of tomato leaf and is deployed as an online service that I run on demand. Past results are saved on the phone.
 - **Farming assistant:** a chat, powered by GPT-4.1, that answers questions about planting, pests, irrigation and harvesting.
 - **Weather advice:** a Python service uses GPT-4.1 to turn temperature, humidity, wind and pressure into guidance, including whether it is a good time to spray.
 - **Marketplace:** farmers can list produce, browse categories and contact sellers.
 
-The app is built in Flutter, with the AI features served online from Python and FastAPI.
+The app is built in Flutter, with the AI features served from Python and FastAPI.
 
 ## Where it led
 
