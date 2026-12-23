@@ -1,7 +1,7 @@
 // Service worker: network-first, so visitors always get the newest version of the
 // site when online; the cached copy is used only when the network is unavailable.
-const CACHE = 'portfolio-v1';
-const PRECACHE = ['/', '/assets/css/style.css', '/assets/js/script.js', '/assets/images/mazy-300.webp'];
+const CACHE = 'portfolio-v2';
+const PRECACHE = ['/'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(PRECACHE)));

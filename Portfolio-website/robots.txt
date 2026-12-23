@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://emmanuelamoako.com/sitemap.xml

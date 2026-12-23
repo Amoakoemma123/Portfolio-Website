@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import ResearchList from '../../components/ResearchList.astro';
+import { talks } from '../../data/site';
+---
+<Base title="Research" description="Research by Emmanuel Kwame Amoako on explainable AI, IoT intrusion detection, graph neural networks and fraud detection, with public code and results.">
+  <section class="band page-head">
+    <h1>Research</h1>
+    <p class="lead">I test whether machine learning results hold up: under fairer data splits, after retraining, and when the attacker changes.</p>
+  </section>
+  <section class="band"><h2>Current work</h2><ResearchList /></section>
+  <section class="band tint">
+    <h2>Preprint</h2>
+    <div class="prose">
+      <h3><a href="https://doi.org/10.5281/zenodo.21542350">Zero Trust Security: Modern Trends, Emerging Technologies, and Future Directions</a></h3>
+      <p>Emmanuel Kwame Amoako, Zenodo, July 2026. A review of how Zero Trust Architecture is developing alongside AI, cloud and IoT systems, and of the research gaps that remain.</p>
+    </div>
+    <h2 class="second">Conference talk</h2>
+    <div class="prose">{talks.map((t) => <><h3>{t.title}</h3><p>{t.where}, {t.when}.</p></>)}</div>
+  </section>
+</Base>

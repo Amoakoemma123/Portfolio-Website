@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import Tags from '../components/Tags.astro';
+import { site, personSchema, education, work, skills, certificates, recognition } from '../data/site';
+---
+<Base title="About" description="Education, experience and skills of Emmanuel Kwame Amoako, MSc Applied Data Science student at the University of L'Aquila and software engineer from Ghana." schema={{ '@context': 'https://schema.org', '@type': 'ProfilePage', mainEntity: personSchema }}>
+  <section class="band page-head">
+    <h1>About</h1>
+    <p class="lead">I am a data science student, software engineer and penetration tester from Ghana, interested in AI that is secure, explainable and useful. I now live in L'Aquila, Italy.</p>
+    <p class="actions"><a class="button" href={site.cv}>Download CV (PDF)</a></p>
+  </section>
+  <section class="band">
+    <h2>Education</h2>
+    <div class="timeline">{education.map((e) => <article><p class="when">{e.when}</p><div><h3>{e.title}</h3><p>{e.where}</p>{e.points.map((p) => <p>{p}</p>)}</div></article>)}</div>
+  </section>
+  <section class="band">
+    <h2>Experience</h2>
+    <div class="timeline">{work.map((e) => <article><p class="when">{e.when}</p><div><h3>{e.title}</h3><p>{e.where}</p><ul>{e.points.map((p) => <li>{p}</li>)}</ul></div></article>)}</div>
+  </section>
+  <section class="band tint">
+    <h2>Skills</h2>
+    <div class="cards two">{skills.map((s) => <article class="project skill"><h3>{s.area}</h3><Tags items={s.items.split(', ').map((t) => t[0].toUpperCase() + t.slice(1))} /></article>)}</div>
+  </section>
+  <section class="band">
+    <h2>Recognition</h2>
+    <dl class="figures">{recognition.map((r) => <div><dt>{r.result}</dt><dd><strong>{r.what}</strong><br />{r.detail}</dd></div>)}</dl>
+  </section>
+  <section class="band">
+    <h2>Certificates and training</h2>
+    <ul class="prose">{certificates.map((c) => <li>{c}</li>)}</ul>
+  </section>
+</Base>

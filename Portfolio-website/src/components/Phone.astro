@@ -1,0 +1,9 @@
+---
+import { Image } from 'astro:assets';
+const { src, alt, eager = false } = Astro.props;
+---
+<div class="phone"><Image src={src} {alt} widths={[300, 480, 720]} sizes="(max-width: 640px) 64vw, 270px" loading={eager ? 'eager' : 'lazy'} /></div>
+<style>
+  .phone { background: #05080f; padding: 9px; border-radius: 30px; box-shadow: 0 0 0 1px #334155, 0 24px 50px -18px rgb(14 116 189 / 0.45); }
+  .phone :global(img) { display: block; width: 100%; border-radius: 22px; aspect-ratio: 1080 / 2200; object-fit: cover; object-position: top; }
+</style>

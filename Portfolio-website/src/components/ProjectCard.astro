@@ -1,0 +1,15 @@
+---
+import Tags from './Tags.astro';
+import type { CollectionEntry } from 'astro:content';
+const { project } = Astro.props as { project: CollectionEntry<'projects'> };
+const d = project.data;
+---
+<article class="project" data-category={d.category}>
+  <p class="meta">{d.category}{d.award && <strong>{d.award}</strong>}</p>
+  <h3>{project.body ? <a href={`/projects/${project.id}/`}>{d.title}</a> : d.title}</h3>
+  <p class="context">{d.context}</p>
+  <p>{d.summary}</p>
+  <Tags items={d.tech} />
+  {project.body && <a class="more" href={`/projects/${project.id}/`} aria-label={`${d.title}: read the case study`}>Read the case study</a>}
+  {!project.body && d.repo && <a class="more" href={d.repo} aria-label={`${d.title}: view code on GitHub`}>View code</a>}
+</article>

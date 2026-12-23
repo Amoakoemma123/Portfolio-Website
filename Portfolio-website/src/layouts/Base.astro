@@ -1,0 +1,105 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource-variable/plus-jakarta-sans';
+import '@fontsource-variable/jetbrains-mono';
+import inter from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import jakarta from '@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2?url';
+import '../styles/global.css';
+import { Sun, Moon } from '@lucide/astro';
+import { site, profiles } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  schema?: object;
+  noindex?: boolean;
+}
+const { title, description = site.description, schema, noindex = false } = Astro.props;
+const fullTitle = title ? `${title} | ${site.name}` : site.title;
+const path = Astro.url.pathname;
+const canonical = path === '/' ? site.url : new URL(path, site.url).href;
+const nav = [
+  ['About', '/about/'],
+  ['Research', '/research/'],
+  ['Projects', '/projects/'],
+  ['Contact', '/contact/'],
+];
+---
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {[inter, jakarta].map((f) => <link rel="preload" href={f} as="font" type="font/woff2" crossorigin />)}
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={site.name} />
+    <meta name="robots" content={noindex ? 'noindex' : 'index, follow'} />
+    {!noindex && <link rel="canonical" href={canonical} />}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={site.shareCard} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={site.name} />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={site.shareCard} />
+    <meta name="twitter:image:alt" content={site.name} />
+
+    {schema && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />}
+
+    <link rel="icon" href="/assets/images/icons/icon-192.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/assets/images/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#0b1120" />
+    <script is:inline>
+      try {
+        const t = localStorage.getItem('theme');
+        if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="progress" aria-hidden="true"></div>
+    <header class="top">
+      <a class="brand" href="/"><span aria-hidden="true">EA</span>Emmanuel K. Amoako</a>
+      <nav aria-label="Main">
+        {nav.map(([label, href]) => (
+          <a href={href} aria-current={path.startsWith(href) ? 'page' : undefined}>{label}</a>
+        ))}
+      </nav>
+      <button id="theme" type="button" aria-label="Switch between light and dark theme">
+        <Sun class="sun" size={18} aria-hidden="true" /><Moon class="moon" size={18} aria-hidden="true" />
+      </button>
+    </header>
+    <main id="main"><slot /></main>
+    <footer>
+      <p>© {new Date().getFullYear()} {site.name}</p>
+      <p class="links">
+        <a href={site.cv}>CV (PDF)</a>
+        <a href={`mailto:${site.email}`}>Email</a>
+        {profiles.map((p) => <a href={p.url} rel="me noopener">{p.label}</a>)}
+      </p>
+    </footer>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <script src="../scripts/motion.ts"></script>
+    <script>
+      document.getElementById('theme')?.addEventListener('click', () => {
+        const root = document.documentElement;
+        root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+        try { localStorage.setItem('theme', root.dataset.theme); } catch {}
+      });
+      if ('serviceWorker' in navigator && import.meta.env.PROD) {
+        addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+      }
+    </script>
+  </body>
+</html>

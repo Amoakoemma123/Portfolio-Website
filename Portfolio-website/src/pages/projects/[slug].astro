@@ -1,0 +1,48 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Tags from '../../components/Tags.astro';
+import Phone from '../../components/Phone.astro';
+export async function getStaticPaths() {
+  const all = (await getCollection('projects', (p) => Boolean(p.body))).sort((a, b) => a.data.order - b.data.order);
+  return all.map((entry, i) => ({ params: { slug: entry.id }, props: { entry, next: all[(i + 1) % all.length] } }));
+}
+const { entry, next } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+---
+<Base title={d.title} description={d.summary}>
+  <section class="band page-head">
+    <p><a href="/projects/">Projects</a></p>
+    <h1>{d.title}</h1>
+    <p class="lead">{d.summary}</p>
+    <p>{d.context}</p>
+    <Tags items={d.tech} />
+    {d.repo && <p class="actions"><a class="button" href={d.repo}>View the code</a></p>}
+  </section>
+  <section class="band tint">
+    <h2 class="sr">Screens</h2>
+    <div class="gallery">
+      {d.screens.map((s) => <figure><Phone src={s.src} alt={s.alt} eager /><figcaption>{s.caption}</figcaption></figure>)}
+    </div>
+  </section>
+  <article class="band case">
+    <div class="prose"><Content /></div>
+    {d.chart && (
+      <figure class="chart">
+        <figcaption>{d.chart.title}</figcaption>
+        {d.chart.bars.map((b) => (
+          <div class:list={['bar', b.highlight && 'hot']}>
+            <p>{b.label}<strong>{b.value}%</strong></p>
+            <div><i style={`width:${b.value}%`}></i></div>
+          </div>
+        ))}
+        <p class="tech">{d.chart.note}</p>
+      </figure>
+    )}
+  </article>
+  <section class="band closing">
+    <p>Next case study</p>
+    <h2><a href={`/projects/${next.id}/`}>{next.data.title}</a></h2>
+  </section>
+</Base>
