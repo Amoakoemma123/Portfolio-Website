@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { Copy, MapPin, Mail, Send } from '@lucide/astro';
 import { site, profiles } from '../data/site';
 ---
 <Base title="Contact" description="Contact Emmanuel Kwame Amoako about research collaborations, software projects or security work.">
@@ -13,17 +14,19 @@ import { site, profiles } from '../data/site';
       <input id="fullname" name="fullname" autocomplete="name" required />
       <label for="email">Your email</label>
       <input id="email" name="email" type="email" autocomplete="email" required />
+      <label for="subject">Subject</label>
+      <input id="subject" name="subject" required />
       <label for="message">Message</label>
       <textarea id="message" name="message" rows="7" required></textarea>
-      <button class="button" type="submit">Send message</button>
+      <button class="button" type="submit"><Send size={17} aria-hidden="true" />Send message</button>
       <p id="status" role="status"></p>
     </form>
     <div>
       <h2>Elsewhere</h2>
-      <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
+      <p class="line"><Mail size={18} aria-hidden="true" /><a href={`mailto:${site.email}`}>{site.email}</a><button class="copy" type="button" data-copy={site.email}><Copy size={15} aria-hidden="true" />Copy</button></p>
+      <p class="line"><MapPin size={18} aria-hidden="true" />{site.location}</p>
       {profiles.map((p) => <p><a href={p.url} rel="me noopener">{p.label}</a></p>)}
       <p><a href={site.cv}>CV (PDF)</a></p>
-      <p>{site.location}</p>
     </div>
   </section>
 </Base>
@@ -39,6 +42,7 @@ import { site, profiles } from '../data/site';
       const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
       if (!res.ok) throw new Error(String(res.status));
       form.reset();
+      document.dispatchEvent(new CustomEvent('toast', { detail: 'Message sent' }));
       status.textContent = 'Message sent. Thank you, I will reply as soon as I can.';
     } catch {
       status.textContent = 'Your message was not sent. Please try again, or use the email address on this page.';

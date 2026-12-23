@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Tags from '../components/Tags.astro';
 import { site, personSchema, education, work, skills, certificates, recognition } from '../data/site';
 ---
 <Base title="About" description="Education, experience and skills of Emmanuel Kwame Amoako, MSc Applied Data Science student at the University of L'Aquila and software engineer from Ghana." schema={{ '@context': 'https://schema.org', '@type': 'ProfilePage', mainEntity: personSchema }}>
@@ -10,15 +11,15 @@ import { site, personSchema, education, work, skills, certificates, recognition 
   </section>
   <section class="band">
     <h2>Education</h2>
-    <div class="rows">{education.map((e) => <article><p class="when">{e.when}</p><div><h3>{e.title}</h3><p>{e.where}</p>{e.points.map((p) => <p>{p}</p>)}</div></article>)}</div>
+    <div class="timeline">{education.map((e) => <article><p class="when">{e.when}</p><div><h3>{e.title}</h3><p>{e.where}</p>{e.points.map((p) => <p>{p}</p>)}</div></article>)}</div>
   </section>
   <section class="band">
     <h2>Experience</h2>
-    <div class="rows">{work.map((e) => <article><p class="when">{e.when}</p><div><h3>{e.title}</h3><p>{e.where}</p><ul>{e.points.map((p) => <li>{p}</li>)}</ul></div></article>)}</div>
+    <div class="timeline">{work.map((e) => <article><p class="when">{e.when}</p><div><h3>{e.title}</h3><p>{e.where}</p><ul>{e.points.map((p) => <li>{p}</li>)}</ul></div></article>)}</div>
   </section>
   <section class="band tint">
     <h2>Skills</h2>
-    <div class="rows">{skills.map((s) => <article><h3>{s.area}</h3><p>{s.items}</p></article>)}</div>
+    <div class="cards two">{skills.map((s) => <article class="project skill"><h3>{s.area}</h3><Tags items={s.items.split(', ').map((t) => t[0].toUpperCase() + t.slice(1))} /></article>)}</div>
   </section>
   <section class="band">
     <h2>Recognition</h2>

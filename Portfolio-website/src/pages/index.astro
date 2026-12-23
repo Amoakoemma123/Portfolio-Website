@@ -1,27 +1,41 @@
 ---
 import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
+import { ArrowRight, BadgeCheck, Copy, Download } from '@lucide/astro';
 import Base from '../layouts/Base.astro';
 import NetworkGraph from '../components/NetworkGraph.astro';
 import Feature from '../components/Feature.astro';
 import ResearchList from '../components/ResearchList.astro';
 import portrait from '../assets/portrait.jpg';
-import { site, personSchema, recognition } from '../data/site';
+import { site, profiles, personSchema, stats, toolbelt } from '../data/site';
 const featured = (await getCollection('projects', (p) => p.data.featured)).sort((a, b) => a.data.order - b.data.order);
+const roles = ['Data science researcher', 'Software engineer', 'Penetration tester'];
 ---
 <Base schema={personSchema}>
-  <section class="band hero">
+  <section class="band hero glow">
     <div>
+      <p class="pill"><i></i>MSc Applied Data Science, University of L'Aquila</p>
       <h1>Emmanuel Kwame Amoako</h1>
+      <p class="also">Also written Amoako Kwame Emmanuel</p>
+      <p class="sr">{roles.join(', ')}</p>
+      <div class="roles" aria-hidden="true"><div>{[...roles, roles[0]].map((r) => <span>{r}</span>)}</div></div>
       <p class="lead">I study how machine learning can be trusted in security and finance, and I build the software that puts it to use.</p>
-      <p>MSc student in Applied Data Science at the University of L'Aquila, software engineer and penetration tester.</p>
-      <p class="actions"><a class="button" href="/research/">See my research</a><a class="button quiet" href="/projects/">Browse projects</a><a class="button quiet" href={site.cv}>Download CV</a></p>
+      <p class="actions">
+        <a class="button" href="/projects/">Explore projects<ArrowRight size={18} aria-hidden="true" /></a>
+        <a class="button quiet" href="/research/">See my research</a>
+        <a class="button quiet" href={site.cv}><Download size={17} aria-hidden="true" />CV</a>
+      </p>
+      <p class="chips">{profiles.map((p) => <a class:list={[p.label === 'ORCID' && 'ok']} href={p.url} rel="me noopener">{p.label === 'ORCID' && <BadgeCheck size={15} aria-hidden="true" />}{p.label}{p.label === 'ORCID' && ' 0009-0004-3477-6832'}</a>)}</p>
     </div>
     <NetworkGraph />
   </section>
 
+  <section class="band stats" aria-label="Highlights">
+    {stats.map((s) => <div class="stat"><p class="value" data-count>{s.value}</p><p><strong>{s.label}</strong></p><p>{s.detail}</p></div>)}
+  </section>
+
   <section class="band intro">
-    <Image src={portrait} alt="Emmanuel Kwame Amoako, smiling, in a white T-shirt" widths={[300, 450, 600]} sizes="(max-width: 700px) 60vw, 300px" />
+    <div class="photo"><Image src={portrait} alt="Emmanuel Kwame Amoako, smiling, in a white T-shirt" widths={[300, 431]} sizes="(max-width: 700px) 60vw, 300px" /></div>
     <div>
       <h2>From Ghana to L'Aquila</h2>
       <p>I graduated with First Class Honours in Information Technology from the University of Energy and Natural Resources in Sunyani, Ghana. I am now studying for an MSc in Applied Data Science in Italy.</p>
@@ -29,6 +43,10 @@ const featured = (await getCollection('projects', (p) => p.data.featured)).sort(
       <a class="more" href="/about/">More about me</a>
     </div>
   </section>
+
+  <div class="marquee" role="group" aria-label={`Tools I work with: ${toolbelt.join(', ')}`}>
+    <div aria-hidden="true">{[...toolbelt, ...toolbelt].map((t) => <span>{t}</span>)}</div>
+  </div>
 
   <section class="band tint">
     <h2>Selected projects</h2>
@@ -41,16 +59,12 @@ const featured = (await getCollection('projects', (p) => p.data.featured)).sort(
     <ResearchList />
   </section>
 
-  <section class="band">
-    <h2>Recognition</h2>
-    <dl class="figures">
-      {recognition.map((r) => <div><dt>{r.result}</dt><dd><strong>{r.what}</strong><br />{r.detail}</dd></div>)}
-    </dl>
-  </section>
-
-  <section class="band closing">
+  <section class="band closing glow">
     <h2>Working on something related?</h2>
     <p>I am glad to hear about research collaborations, software projects and security work.</p>
-    <a class="button" href="/contact/">Get in touch</a>
+    <p class="actions">
+      <a class="button" href="/contact/">Get in touch</a>
+      <button class="button quiet" type="button" data-copy={site.email}><Copy size={17} aria-hidden="true" />Copy my email</button>
+    </p>
   </section>
 </Base>

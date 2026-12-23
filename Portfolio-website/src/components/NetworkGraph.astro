@@ -1,5 +1,6 @@
 ---
-// A small IoT network with one unfamiliar host: the subject of the research, drawn as the hero picture.
+// A small IoT network. Traffic flows, an unknown host joins, the gateway scans and flags it.
+// Without JavaScript, or with reduced motion, it stays a still diagram.
 const nodes = [
   { x: 285, y: 235, r: 30, label: 'Gateway' },
   { x: 120, y: 120, r: 17, label: 'Camera' },
@@ -11,28 +12,124 @@ const nodes = [
 ];
 const edges = [[0, 1], [0, 2], [0, 3], [0, 4], [0, 5], [1, 3], [4, 5], [6, 0], [6, 2], [6, 5]];
 ---
-<svg class="graph" viewBox="0 0 560 460" role="img" aria-label="Diagram of an IoT network: six devices exchange traffic through a gateway while one unknown host connects to three of them.">
-  {edges.map(([a, b]) => (
-    <path class:list={[nodes[a].alert && 'alert']} d={`M${nodes[a].x} ${nodes[a].y}L${nodes[b].x} ${nodes[b].y}`} />
-  ))}
-  {nodes.map((n) => (
-    <g class:list={[n.alert && 'alert']}>
-      <circle class="halo" cx={n.x} cy={n.y} r={n.r + 11} />
-      <circle class="dot" cx={n.x} cy={n.y} r={n.r} />
-      <text x={n.x} y={n.y + n.r + 30} text-anchor="middle">{n.label}</text>
-    </g>
-  ))}
-</svg>
-<style>
-  .graph { width: 100%; height: auto; display: block; }
-  path { stroke: #7fc4c4; stroke-width: 2; stroke-dasharray: 3 9; stroke-linecap: round; animation: flow 1.6s linear infinite; }
-  path.alert { stroke: #ff8a66; stroke-width: 3; }
-  .halo { fill: #0b4f55; stroke: #4c989a; }
-  .dot { fill: #cdebe8; }
-  .alert .halo { stroke: #ff8a66; }
-  .alert .dot { fill: #ff6b42; }
-  text { fill: #e4f4f2; font: 500 16px 'Inter Variable', system-ui, sans-serif; paint-order: stroke; stroke: #0b4f55; stroke-width: 6px; }
-  @media (max-width: 640px) { text { font-size: 22px; } }
-  @keyframes flow { to { stroke-dashoffset: -24; } }
-  @media (prefers-reduced-motion: reduce) { path { animation: none; } }
+<div class="net">
+  <svg class="graph" viewBox="0 0 560 460" role="img" aria-label="Animated diagram of an IoT network: devices exchange traffic through a gateway, an unknown host connects to three of them, and the gateway detects and flags it." data-nodes={JSON.stringify(nodes)} data-edges={JSON.stringify(edges)}>
+    <circle class="scan" cx="285" cy="235" r="30" />
+    {edges.map(([a, b]) => (
+      <path class:list={['link', nodes[a].alert && 'alert']} d={`M${nodes[a].x} ${nodes[a].y}L${nodes[b].x} ${nodes[b].y}`} />
+    ))}
+    <g class="packets"></g>
+    {nodes.map((n) => (
+      <g class:list={['node', n.alert && 'alert']} transform={`translate(${n.x} ${n.y})`}>
+        <circle class="halo" r={n.r + 11} />
+        <circle class="dot" r={n.r} />
+        <text y={n.r + 30} text-anchor="middle">{n.label}</text>
+      </g>
+    ))}
+  </svg>
+  <button class="pause" type="button" hidden>Pause animation</button>
+</div>
+<style is:global>
+  .net { position: relative; }
+  .graph { width: 100%; height: auto; display: block; overflow: visible; }
+  .graph .link { stroke: var(--link); stroke-width: 1.6; opacity: 0.55; transition: opacity 0.6s; }
+  .graph .link.alert { stroke: var(--hot); stroke-width: 2; stroke-dasharray: 5 6; opacity: 0.9; }
+  .graph .halo { fill: var(--bg); stroke: var(--link); stroke-opacity: 0.6; }
+  .graph .dot { fill: var(--accent); }
+  .graph .alert .halo { stroke: var(--hot); }
+  .graph .alert .dot { fill: var(--hot); transition: fill 0.5s; }
+  .graph text { fill: var(--ink); font: 500 16px 'Inter Variable', system-ui, sans-serif; paint-order: stroke; stroke: var(--bg); stroke-width: 6px; }
+  .graph .scan { fill: none; stroke: var(--accent); stroke-width: 2; opacity: 0; }
+  .graph .packet { fill: var(--accent); }
+  .graph .packet.alert { fill: var(--hot); }
+  .graph.flagged .link.alert { opacity: 0.12; }
+  .graph.flagged .alert .dot { fill: var(--soft); }
+  .graph.flagged .packet.alert { opacity: 0; }
+  .pause { position: absolute; right: 0; bottom: -6px; min-height: 36px; padding: 0 12px; background: none; border: 1px solid var(--rule); border-radius: 8px; color: var(--soft); font: 500 13px 'Inter Variable', system-ui, sans-serif; cursor: pointer; }
+  .pause:hover { color: var(--ink); border-color: var(--accent); }
+  @media (max-width: 640px) { .graph text { font-size: 22px; } .pause { position: static; margin-top: 14px; } }
 </style>
+<script>
+  const svg = document.querySelector<SVGSVGElement>('.graph');
+  const btn = document.querySelector<HTMLButtonElement>('.pause');
+  if (svg && btn && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    type Node = { x: number; y: number; r: number; alert?: boolean };
+    const nodes: Node[] = JSON.parse(svg.dataset.nodes!);
+    const edges: [number, number][] = JSON.parse(svg.dataset.edges!);
+    const groups = [...svg.querySelectorAll<SVGGElement>('.node')];
+    const links = [...svg.querySelectorAll<SVGPathElement>('.link')];
+    const scan = svg.querySelector<SVGCircleElement>('.scan')!;
+    const label = groups[6].querySelector('text')!;
+    const holder = svg.querySelector('.packets')!;
+    const packets = edges.flatMap(([a], e) =>
+      [0, 0.5].map((offset) => {
+        const el = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        el.setAttribute('r', nodes[a].alert ? '4.5' : '3.5');
+        el.setAttribute('class', nodes[a].alert ? 'packet alert' : 'packet');
+        holder.append(el);
+        return { el, e, offset, speed: 0.22 + (e % 4) * 0.05, back: offset > 0 && !nodes[a].alert };
+      }),
+    );
+    const pos = nodes.map((n) => ({ x: n.x, y: n.y }));
+    const pointer = { x: 0, y: 0 };
+    let time = 0, last = 0, frame = 0, visible = true, paused = false;
+
+    svg.addEventListener('pointermove', (e) => {
+      const box = svg.getBoundingClientRect();
+      pointer.x = (e.clientX - box.left) / box.width - 0.5;
+      pointer.y = (e.clientY - box.top) / box.height - 0.5;
+    });
+    svg.addEventListener('pointerleave', () => { pointer.x = pointer.y = 0; });
+
+    const draw = (now: number) => {
+      const dt = Math.min((now - last) / 1000, 0.05);
+      last = now;
+      time += dt;
+      nodes.forEach((n, i) => {
+        const depth = i === 0 ? 8 : 18 + i * 3;
+        const tx = n.x + Math.sin(time * 0.7 + i * 1.9) * 7 + pointer.x * depth;
+        const ty = n.y + Math.cos(time * 0.6 + i * 2.3) * 7 + pointer.y * depth;
+        pos[i].x += (tx - pos[i].x) * 0.08;
+        pos[i].y += (ty - pos[i].y) * 0.08;
+        groups[i].setAttribute('transform', `translate(${pos[i].x.toFixed(1)} ${pos[i].y.toFixed(1)})`);
+      });
+      links.forEach((l, i) => {
+        const [a, b] = edges[i];
+        l.setAttribute('d', `M${pos[a].x.toFixed(1)} ${pos[a].y.toFixed(1)}L${pos[b].x.toFixed(1)} ${pos[b].y.toFixed(1)}`);
+      });
+      for (const p of packets) {
+        let t = (time * p.speed + p.offset) % 1;
+        if (p.back) t = 1 - t;
+        const [a, b] = edges[p.e];
+        p.el.setAttribute('cx', (pos[a].x + (pos[b].x - pos[a].x) * t).toFixed(1));
+        p.el.setAttribute('cy', (pos[a].y + (pos[b].y - pos[a].y) * t).toFixed(1));
+      }
+      // One 12-second story: traffic, scan, flag, reset.
+      const c = time % 12;
+      const s = (c - 5) / 1.5;
+      scan.setAttribute('cx', pos[0].x.toFixed(1));
+      scan.setAttribute('cy', pos[0].y.toFixed(1));
+      scan.setAttribute('r', String(30 + Math.max(0, Math.min(1, s)) * 210));
+      scan.style.opacity = s > 0 && s < 1 ? String(0.8 * (1 - s)) : '0';
+      const flagged = c > 6.4 && c < 11;
+      if (flagged !== svg.classList.contains('flagged')) {
+        svg.classList.toggle('flagged', flagged);
+        label.textContent = flagged ? 'Threat flagged' : 'Unknown host';
+      }
+      frame = requestAnimationFrame(draw);
+    };
+    const update = () => {
+      cancelAnimationFrame(frame);
+      if (visible && !paused && !document.hidden) { last = performance.now(); frame = requestAnimationFrame(draw); }
+    };
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; update(); }).observe(svg);
+    document.addEventListener('visibilitychange', update);
+    btn.hidden = false;
+    btn.addEventListener('click', () => {
+      paused = !paused;
+      document.documentElement.classList.toggle('paused', paused);
+      btn.textContent = paused ? 'Play animation' : 'Pause animation';
+      update();
+    });
+  }
+</script>

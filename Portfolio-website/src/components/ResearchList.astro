@@ -1,15 +1,19 @@
 ---
 import { getCollection } from 'astro:content';
+import { Network, ShieldCheck, Scale, Landmark } from '@lucide/astro';
+const icons = [Network, ShieldCheck, Scale, Landmark];
 const items = (await getCollection('research')).sort((a, b) => a.data.order - b.data.order);
 ---
-<div class="rows">
-  {items.map((r) => (
-    <article>
-      <h3><a href={`/research/${r.id}/`}>{r.data.title}</a></h3>
-      <div>
+<div class="cards two">
+  {items.map((r, i) => {
+    const Icon = icons[i % icons.length];
+    return (
+      <article class="project">
+        <span class="icon"><Icon size={22} aria-hidden="true" /></span>
+        <h3><a class="cover" href={`/research/${r.id}/`}>{r.data.title}</a></h3>
         <p>{r.data.summary}</p>
-        <p class="tech">{r.data.topics.join(', ')}</p>
-      </div>
-    </article>
-  ))}
+        <ul class="tags">{r.data.topics.map((t) => <li>{t}</li>)}</ul>
+      </article>
+    );
+  })}
 </div>

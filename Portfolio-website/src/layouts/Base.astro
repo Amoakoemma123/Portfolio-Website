@@ -1,7 +1,11 @@
 ---
 import '@fontsource-variable/inter';
-import '@fontsource/libre-caslon-text/latin-400.css';
+import '@fontsource-variable/plus-jakarta-sans';
+import '@fontsource-variable/jetbrains-mono';
+import inter from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import jakarta from '@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2?url';
 import '../styles/global.css';
+import { Sun, Moon } from '@lucide/astro';
 import { site, profiles } from '../data/site';
 
 interface Props {
@@ -22,10 +26,11 @@ const nav = [
 ];
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {[inter, jakarta].map((f) => <link rel="preload" href={f} as="font" type="font/woff2" crossorigin />)}
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <meta name="author" content={site.name} />
@@ -53,7 +58,7 @@ const nav = [
     <link rel="icon" href="/assets/images/icons/icon-192.png" type="image/png" />
     <link rel="apple-touch-icon" href="/assets/images/icons/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <meta name="theme-color" content="#0b4f55" />
+    <meta name="theme-color" content="#0b1120" />
     <script is:inline>
       try {
         const t = localStorage.getItem('theme');
@@ -63,15 +68,16 @@ const nav = [
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
+    <div class="progress" aria-hidden="true"></div>
     <header class="top">
-      <a class="brand" href="/">Emmanuel K. Amoako</a>
+      <a class="brand" href="/"><span aria-hidden="true">EA</span>Emmanuel K. Amoako</a>
       <nav aria-label="Main">
         {nav.map(([label, href]) => (
           <a href={href} aria-current={path.startsWith(href) ? 'page' : undefined}>{label}</a>
         ))}
       </nav>
       <button id="theme" type="button" aria-label="Switch between light and dark theme">
-        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" /></svg>
+        <Sun class="sun" size={18} aria-hidden="true" /><Moon class="moon" size={18} aria-hidden="true" />
       </button>
     </header>
     <main id="main"><slot /></main>
@@ -83,13 +89,12 @@ const nav = [
         {profiles.map((p) => <a href={p.url} rel="me noopener">{p.label}</a>)}
       </p>
     </footer>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <script src="../scripts/motion.ts"></script>
     <script>
       document.getElementById('theme')?.addEventListener('click', () => {
         const root = document.documentElement;
-        const dark = root.dataset.theme
-          ? root.dataset.theme === 'dark'
-          : matchMedia('(prefers-color-scheme: dark)').matches;
-        root.dataset.theme = dark ? 'light' : 'dark';
+        root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
         try { localStorage.setItem('theme', root.dataset.theme); } catch {}
       });
       if ('serviceWorker' in navigator && import.meta.env.PROD) {

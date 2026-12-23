@@ -71,6 +71,7 @@ export const work = [
       'Assess networks, systems and software for vulnerabilities on client engagements.',
       'Carry out penetration tests and deliver detailed security reports.',
       'Advise organisations on security and on fixing what the tests find.',
+      'Contribute to web applications as part of the software development team.',
     ],
   },
   {
@@ -94,7 +95,7 @@ export const skills = [
   { area: 'Machine learning', items: 'Python, TensorFlow, PyTorch, OpenCV, CNNs, explainability with SHAP and LIME' },
   { area: 'Security', items: 'Penetration testing, vulnerability assessment, incident response, firewalls, IDPS, VPNs, access control' },
   { area: 'Standards', items: 'NIST Cybersecurity Framework, ISO/IEC 27001, HIPAA, PCI DSS' },
-  { area: 'Software', items: 'Flutter and Dart, JavaScript, HTML and CSS, Java, C++, C#, SQL, Firebase, REST APIs, Git, Bash' },
+  { area: 'Software', items: 'Flutter and Dart, TypeScript, JavaScript, React, Next.js, HTML and CSS, Java, C++, C#, SQL, Firebase, REST APIs, Git, Bash' },
 ];
 
 export const certificates = [
@@ -112,3 +113,13 @@ export const talks = [
 ];
 
 export const languages = 'English (fluent), Twi (native)';
+
+// The four figures under the home page introduction.
+export const stats = [
+  { value: '3.78 / 4.0', label: 'CGPA', detail: 'First Class Honours, BSc IT' },
+  { value: 'Top 5 of 50', label: 'Tɛkyerɛma Pa Hackathon 2025', detail: 'Speech app for Ghanaian languages' },
+  { value: '2nd place', label: 'ITDS Hackathon 2024', detail: 'Rice disease detection app' },
+  { value: 'Top 12%', label: 'TryHackMe', detail: 'Global ranking in cybersecurity' },
+];
+
+export const toolbelt = ['Python', 'PyTorch', 'TensorFlow', 'SHAP', 'LIME', 'OpenCV', 'MediaPipe', 'TypeScript', 'React', 'Next.js', 'Flutter', 'Dart', 'Node.js', 'C#', 'SQL', 'Firebase', 'FastAPI', 'Git', 'Penetration testing', 'NIST', 'ISO 27001'];
