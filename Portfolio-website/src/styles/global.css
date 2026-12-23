@@ -38,7 +38,7 @@ a:hover { text-decoration-thickness: 2px; }
 .top, .band, footer { padding-inline: max(5vw, 18px, calc((100vw - 1200px) / 2)); }
 .top { position: sticky; top: 0; z-index: 20; display: flex; flex-wrap: wrap; align-items: center; gap: 0 26px; padding-block: 8px; border-bottom: 1px solid var(--rule); background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(12px); }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; color: var(--ink); text-decoration: none; margin-right: auto; padding-block: 6px; }
-.brand span { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: linear-gradient(135deg, #0369a1, #4f46e5); color: #fff; font-size: 14px; transition: transform 0.25s; }
+.brand span { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 11px; background: linear-gradient(135deg, #0369a1, #4f46e5); transition: transform 0.25s; }
 .brand:hover span { transform: rotate(-8deg) scale(1.08); }
 .top nav { display: flex; gap: 26px; }
 .top nav a { position: relative; color: var(--ink); text-decoration: none; font-size: 16px; padding-block: 10px; }
