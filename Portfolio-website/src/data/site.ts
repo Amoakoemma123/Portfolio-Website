@@ -6,7 +6,7 @@ export const site = {
   description:
     "Emmanuel Kwame Amoako: MSc Applied Data Science student, University of L'Aquila; First-Class BSc IT graduate (UENR); AI, ML & full-stack software engineer.",
   email: 'contact@emmanuelamoako.com',
-  image: 'https://emmanuelamoako.com/assets/images/mazy.jpg',
+  image: 'https://emmanuelamoako.com/assets/images/emmanuel-kwame-amoako.jpg',
   location: "L'Aquila, Italy",
   cv: '/Emmanuel-Kwame-Amoako-CV.pdf',
   shareCard: 'https://emmanuelamoako.com/share-card.png',
