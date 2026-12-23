@@ -7,6 +7,9 @@ export const site = {
     "Emmanuel Kwame Amoako: MSc Applied Data Science student, University of L'Aquila; First-Class BSc IT graduate (UENR); AI, ML & full-stack software engineer.",
   email: 'contact@emmanuelamoako.com',
   image: 'https://emmanuelamoako.com/assets/images/mazy.jpg',
+  location: "L'Aquila, Italy",
+  cv: '/Emmanuel-Kwame-Amoako-CV.pdf',
+  shareCard: 'https://emmanuelamoako.com/share-card.png',
   formEndpoint: 'https://formspree.io/f/moqgndnj',
 };
 
@@ -57,8 +60,8 @@ export const personSchema = {
 
 export const education = [
   { title: 'MSc Applied Data Science', when: '2026 – present', where: "University of L'Aquila (Università degli Studi dell'Aquila), Italy", points: [] },
-  { title: 'BSc Information Technology, First Class Honours', when: 'Sept 2021 – Dec 2025', where: 'University of Energy and Natural Resources, Sunyani, Ghana', points: ['CGPA 3.78 / 4.0'] },
-  { title: 'Senior High School', when: 'Sept 2017 – Sept 2020', where: 'Osei Tutu Senior High School, Akropong-Ashanti, Ghana', points: [] },
+  { title: 'BSc Information Technology, First Class Honours', when: '2021 – 2025', where: 'University of Energy and Natural Resources, Sunyani, Ghana', points: ['CGPA 3.78 / 4.0'] },
+  { title: 'Senior High School', when: '2017 – 2020', where: 'Osei Tutu Senior High School, Akropong-Ashanti, Ghana', points: [] },
 ];
 
 export const work = [
@@ -99,3 +102,13 @@ export const certificates = [
   'Ethical hacking and cybersecurity: TryHackMe and HackTheBox badges',
   'Networking: Cisco badges',
 ];
+
+export const talks = [
+  {
+    title: "How Serious Is Ghana About TVET? A Natural Language Processing and Text Mining Analysis of Ghana's Budget Statements",
+    where: 'International Conference on Education and Humanities (ICEH 2026), University of Skills Training and Entrepreneurial Development, Ghana',
+    when: 'May 2026',
+  },
+];
+
+export const languages = 'English (fluent), Twi (native)';

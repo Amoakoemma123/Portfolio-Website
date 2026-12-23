@@ -37,13 +37,15 @@ const nav = [
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={site.image} />
+    <meta property="og:image" content={site.shareCard} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={site.name} />
     <meta property="og:locale" content="en_US" />
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={site.image} />
+    <meta name="twitter:image" content={site.shareCard} />
     <meta name="twitter:image:alt" content={site.name} />
 
     {schema && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />}
@@ -76,6 +78,7 @@ const nav = [
     <footer>
       <p>© {new Date().getFullYear()} {site.name}</p>
       <p class="links">
+        <a href={site.cv}>CV (PDF)</a>
         <a href={`mailto:${site.email}`}>Email</a>
         {profiles.map((p) => <a href={p.url} rel="me noopener">{p.label}</a>)}
       </p>

@@ -3,10 +3,10 @@ import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import NetworkGraph from '../components/NetworkGraph.astro';
-import ProjectCard from '../components/ProjectCard.astro';
+import Feature from '../components/Feature.astro';
 import ResearchList from '../components/ResearchList.astro';
 import portrait from '../assets/portrait.jpg';
-import { personSchema, recognition } from '../data/site';
+import { site, personSchema, recognition } from '../data/site';
 const featured = (await getCollection('projects', (p) => p.data.featured)).sort((a, b) => a.data.order - b.data.order);
 ---
 <Base schema={personSchema}>
@@ -15,7 +15,7 @@ const featured = (await getCollection('projects', (p) => p.data.featured)).sort(
       <h1>Emmanuel Kwame Amoako</h1>
       <p class="lead">I study how machine learning can be trusted in security and finance, and I build the software that puts it to use.</p>
       <p>MSc student in Applied Data Science at the University of L'Aquila, software engineer and penetration tester.</p>
-      <p class="actions"><a class="button" href="/research/">See my research</a><a class="button quiet" href="/projects/">Browse projects</a></p>
+      <p class="actions"><a class="button" href="/research/">See my research</a><a class="button quiet" href="/projects/">Browse projects</a><a class="button quiet" href={site.cv}>Download CV</a></p>
     </div>
     <NetworkGraph />
   </section>
@@ -30,15 +30,15 @@ const featured = (await getCollection('projects', (p) => p.data.featured)).sort(
     </div>
   </section>
 
+  <section class="band tint">
+    <h2>Selected projects</h2>
+    <div class="features">{featured.map((project) => <Feature project={project} />)}</div>
+    <a class="more" href="/projects/">All projects</a>
+  </section>
+
   <section class="band">
     <h2>Research</h2>
     <ResearchList />
-  </section>
-
-  <section class="band tint">
-    <h2>Selected projects</h2>
-    <div class="cards">{featured.map((project) => <ProjectCard project={project} />)}</div>
-    <a class="more" href="/projects/">All projects</a>
   </section>
 
   <section class="band">

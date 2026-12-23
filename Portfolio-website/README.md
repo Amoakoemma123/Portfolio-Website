@@ -25,3 +25,7 @@ npm run preview  # serve the production build
 To add a project or research topic, copy an existing file in the folder and change its text. The build reports any missing field.
 
 `brand/` holds logos and images that are not published. Pushing to the `preview` branch updates the live site.
+
+## Update the CV
+
+The PDF comes from the page `/cv/`, which uses the same content as the site. After changing the content, run `npm run dev`, open `/cv/` in Chrome, print to PDF (A4, no headers and footers) and save it as `public/Emmanuel-Kwame-Amoako-CV.pdf`.

@@ -1,14 +1,14 @@
 ---
 import { getCollection } from 'astro:content';
-import Base from '../layouts/Base.astro';
-import ProjectCard from '../components/ProjectCard.astro';
+import Base from '../../layouts/Base.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const categories = ['All', ...new Set(projects.map((p) => p.data.category))];
 ---
 <Base title="Projects" description="Software and machine learning projects by Emmanuel Kwame Amoako: farming apps, sign language recognition, speech technology, web systems and security tools.">
   <section class="band page-head">
     <h1>Projects</h1>
-    <p class="lead">Mobile apps, machine learning models, web systems and security tools.</p>
+    <p class="lead">Three case studies first, then everything else I have built.</p>
   </section>
   <section class="band">
     <h2 class="sr">All projects</h2>

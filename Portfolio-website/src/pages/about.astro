@@ -1,11 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
-import { personSchema, education, work, skills, certificates, recognition } from '../data/site';
+import { site, personSchema, education, work, skills, certificates, recognition } from '../data/site';
 ---
 <Base title="About" description="Education, experience and skills of Emmanuel Kwame Amoako, MSc Applied Data Science student at the University of L'Aquila and software engineer from Ghana." schema={{ '@context': 'https://schema.org', '@type': 'ProfilePage', mainEntity: personSchema }}>
   <section class="band page-head">
     <h1>About</h1>
-    <p class="lead">I am a data science student, software engineer and penetration tester from Ghana, interested in AI that is secure, explainable and useful.</p>
+    <p class="lead">I am a data science student, software engineer and penetration tester from Ghana, interested in AI that is secure, explainable and useful. I now live in L'Aquila, Italy.</p>
+    <p class="actions"><a class="button" href={site.cv}>Download CV (PDF)</a></p>
   </section>
   <section class="band">
     <h2>Education</h2>

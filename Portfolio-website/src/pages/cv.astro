@@ -1,0 +1,55 @@
+---
+// Printed to public/Emmanuel-Kwame-Amoako-CV.pdf (see README). Not linked or indexed as a page.
+import '@fontsource-variable/inter';
+import '@fontsource/libre-caslon-text/latin-400.css';
+import { getCollection } from 'astro:content';
+import { site, profiles, education, work, skills, recognition, certificates, talks, languages } from '../data/site';
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order).slice(0, 5);
+const research = (await getCollection('research')).sort((a, b) => a.data.order - b.data.order);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" /><meta name="viewport" content="width=device-width" /><meta name="robots" content="noindex" />
+    <title>Emmanuel Kwame Amoako: CV</title>
+  </head>
+  <body>
+    <header>
+      <h1>{site.name}</h1>
+      <p>MSc Applied Data Science student, software engineer and penetration tester</p>
+      <p class="c">{site.location} · <a href={`mailto:${site.email}`}>{site.email}</a> · <a href={site.url}>emmanuelamoako.com</a> · {profiles.map((p, i) => <>{i > 0 && ' · '}<a href={p.url}>{p.label}</a></>)}</p>
+    </header>
+    <h2>Profile</h2>
+    <p>First-Class IT graduate studying for an MSc in Applied Data Science at the University of L'Aquila. I research how far machine learning can be trusted in security and finance, build mobile and web software, and carry out penetration tests for clients.</p>
+    <h2>Education</h2>
+    {education.slice(0, 2).map((e) => <section><h3>{e.title}<span>{e.when}</span></h3><p>{e.where}{e.points.length > 0 && `. ${e.points.join('. ')}`}</p></section>)}
+    <h2>Experience</h2>
+    {work.map((e) => <section><h3>{e.title}, {e.where}<span>{e.when}</span></h3><ul>{e.points.map((p) => <li>{p}</li>)}</ul></section>)}
+    <h2>Research</h2>
+    <ul>{research.map((r) => <li><a href={r.data.links[0].url}>{r.data.title}</a>{r.data.title.endsWith('?') ? '' : '.'} {r.data.summary}</li>)}</ul>
+    <h2>Preprint and conference talk</h2>
+    <ul>
+      <li><a href="https://doi.org/10.5281/zenodo.21542350">Zero Trust Security: Modern Trends, Emerging Technologies, and Future Directions</a>. Zenodo preprint, July 2026.</li>
+      {talks.map((t) => <li>{t.title}. {t.where}, {t.when}.</li>)}
+    </ul>
+    <h2>Selected projects</h2>
+    {projects.map((p) => <section><h3>{p.data.title}<span>{p.data.award ?? ''}</span></h3><p>{p.data.summary} <em>{p.data.tech.join(', ')}.</em></p></section>)}
+    <h2>Skills</h2>
+    {skills.map((s) => <p><strong>{s.area}:</strong> {s.items}</p>)}
+    <p><strong>Languages:</strong> {languages}</p>
+    <h2>Awards and training</h2>
+    <ul>{recognition.map((r) => <li><strong>{r.result}</strong>, {r.what}. {r.detail}.</li>)}{certificates.map((c) => <li>{c}</li>)}</ul>
+  </body>
+</html>
+<style is:global>
+  @page { size: A4; margin: 15mm 17mm; }
+  body { margin: 0 auto; max-width: 180mm; background: #fff; color: #14161a; font: 9.6pt/1.42 'Inter Variable', sans-serif; }
+  h1 { font: 400 23pt/1.1 'Libre Caslon Text', serif; margin: 0 0 4pt; }
+  header { border-bottom: 1.5pt solid #0b5d63; padding-bottom: 7pt; }
+  h2 { font: 400 13pt/1.2 'Libre Caslon Text', serif; color: #0b5d63; margin: 11pt 0 4pt; break-after: avoid; }
+  h3 { font-size: 9.8pt; margin: 0; display: flex; justify-content: space-between; gap: 12pt; }
+  h3 span { font-weight: 450; color: #4b5358; white-space: nowrap; }
+  p { margin: 0 0 3pt; } ul { margin: 0 0 3pt; padding-left: 13pt; } li { margin-bottom: 1.5pt; }
+  section { break-inside: avoid; margin-bottom: 4pt; }
+  a { color: #0b5d63; text-decoration: none; } em { color: #4b5358; font-style: normal; }
+</style>

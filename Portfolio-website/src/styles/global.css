@@ -105,3 +105,35 @@ footer p { margin: 0; }
 @media (max-width: 640px) {
   .top nav { order: 3; width: 100%; justify-content: space-between; gap: 8px; }
 }
+
+/* Case studies and featured work */
+.features { display: grid; gap: clamp(48px, 7vw, 96px); margin-block: 36px 40px; }
+.feature { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 72px; align-items: center; }
+.feature:nth-child(even) .shots { order: 2; }
+.feature h3 { font: 400 clamp(25px, 2.6vw, 32px)/1.2 'Libre Caslon Text', Georgia, serif; }
+.feature h3 a { color: var(--ink); text-decoration: none; }
+.feature h3 a:hover { text-decoration: underline; }
+.feature .big { font-size: 19px; margin-top: 14px; }
+.feature .tech { margin-bottom: 22px; }
+.shots { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start; max-width: 500px; }
+.shots > :nth-child(2) { margin-top: 44px; }
+.gallery { display: flex; flex-wrap: wrap; justify-content: center; gap: 32px; }
+.gallery figure { margin: 0; width: min(100%, 250px); }
+.gallery figcaption { margin-top: 14px; font-size: 16px; text-align: center; color: var(--soft); }
+.case { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 40px 72px; align-items: start; }
+.chart { margin: 0; padding: 26px; background: var(--tint); border-radius: 6px; position: sticky; top: 24px; }
+.chart figcaption { font-weight: 650; font-size: 19px; line-height: 1.35; margin-bottom: 20px; }
+.bar p { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 6px; font-size: 16px; }
+.bar strong { flex: none; font: 400 25px 'Libre Caslon Text', Georgia, serif; }
+.bar > div { height: 16px; background: var(--rule); margin-bottom: 20px; }
+.bar i { display: block; height: 100%; background: var(--teal); }
+.bar.hot i { background: var(--alert); }
+.bar.hot strong { color: var(--alert); }
+.project h3 a { color: var(--ink); }
+.second { margin-top: 1.4em; }
+@media (max-width: 800px) {
+  .feature, .case { grid-template-columns: minmax(0, 1fr); }
+  .feature:nth-child(even) .shots { order: 0; }
+  .chart { position: static; }
+  .shots { gap: 14px; }
+}
