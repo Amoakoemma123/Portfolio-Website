@@ -1,6 +1,6 @@
 ---
 title: "Agroplus: an app for tomato farmers"
-summary: "A farming app that brings AI crop advice, weather guidance and a marketplace together."
+summary: "A farming app that predicts crop diseases from a leaf photo with GPT-4.1, and adds weather advice and a marketplace."
 context: "Final-year project, 2025"
 category: "Mobile"
 order: 3
@@ -16,11 +16,12 @@ A tomato farmer who spots a sick plant needs a quick answer, and the nearest agr
 
 ## What I built
 
-- **Crop advice:** farmers can ask about a sick leaf or any other farming question, and GPT-4.1 answers through a Python service I wrote.
-- **Weather guidance:** the same service turns temperature, humidity, wind and pressure into guidance, including whether it is a good time to spray.
+- **Disease prediction:** in Crop Doctor, a farmer photographs or uploads a leaf. GPT-4.1 analyses the picture, names the likely problem and suggests what to do. Past results are saved on the phone.
+- **Farming assistant:** a chat that answers questions about planting, pests, irrigation and harvesting.
+- **Weather advice:** a Python service turns temperature, humidity, wind and pressure into guidance, including whether it is a good time to spray.
 - **Marketplace:** farmers can list produce, browse categories and contact sellers.
 
-The app is built in Flutter, with the advice served from Python.
+The app is built in Flutter, with the AI features served from Python.
 
 ## Where it led
 
