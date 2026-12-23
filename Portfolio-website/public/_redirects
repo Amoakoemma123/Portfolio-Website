@@ -1,2 +1,5 @@
 # Send the old Netlify subdomain to the custom domain so Google sees one canonical site
 https://mazytech.netlify.app/*  https://emmanuelamoako.com/:splat  301!
+
+# Old sitemap address, already submitted to Search Console
+/sitemap.xml  /sitemap-index.xml  301

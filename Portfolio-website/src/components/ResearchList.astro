@@ -1,0 +1,15 @@
+---
+import { getCollection } from 'astro:content';
+const items = (await getCollection('research')).sort((a, b) => a.data.order - b.data.order);
+---
+<div class="rows">
+  {items.map((r) => (
+    <article>
+      <h3><a href={`/research/${r.id}/`}>{r.data.title}</a></h3>
+      <div>
+        <p>{r.data.summary}</p>
+        <p class="tech">{r.data.topics.join(', ')}</p>
+      </div>
+    </article>
+  ))}
+</div>

@@ -1,0 +1,56 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import NetworkGraph from '../components/NetworkGraph.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import ResearchList from '../components/ResearchList.astro';
+import portrait from '../assets/portrait.jpg';
+import { personSchema, recognition } from '../data/site';
+const featured = (await getCollection('projects', (p) => p.data.featured)).sort((a, b) => a.data.order - b.data.order);
+---
+<Base schema={personSchema}>
+  <section class="band hero">
+    <div>
+      <h1>Emmanuel Kwame Amoako</h1>
+      <p class="lead">I study how machine learning can be trusted in security and finance, and I build the software that puts it to use.</p>
+      <p>MSc student in Applied Data Science at the University of L'Aquila, software engineer and penetration tester.</p>
+      <p class="actions"><a class="button" href="/research/">See my research</a><a class="button quiet" href="/projects/">Browse projects</a></p>
+    </div>
+    <NetworkGraph />
+  </section>
+
+  <section class="band intro">
+    <Image src={portrait} alt="Emmanuel Kwame Amoako, smiling, in a patterned pink shirt" widths={[280, 372]} sizes="(max-width: 700px) 60vw, 300px" />
+    <div>
+      <h2>From Ghana to L'Aquila</h2>
+      <p>I graduated with First Class Honours in Information Technology from the University of Energy and Natural Resources in Sunyani, Ghana. I am now studying for an MSc in Applied Data Science in Italy.</p>
+      <p>My work joins three things: machine learning research, software that people can use, and hands-on security testing. Several of my projects serve farmers, and people who communicate by sign or in local languages.</p>
+      <a class="more" href="/about/">More about me</a>
+    </div>
+  </section>
+
+  <section class="band">
+    <h2>Research</h2>
+    <ResearchList />
+  </section>
+
+  <section class="band tint">
+    <h2>Selected projects</h2>
+    <div class="cards">{featured.map((project) => <ProjectCard project={project} />)}</div>
+    <a class="more" href="/projects/">All projects</a>
+  </section>
+
+  <section class="band">
+    <h2>Recognition</h2>
+    <dl class="figures">
+      {recognition.map((r) => <div><dt>{r.result}</dt><dd><strong>{r.what}</strong><br />{r.detail}</dd></div>)}
+    </dl>
+  </section>
+
+  <section class="band closing">
+    <h2>Working on something related?</h2>
+    <p>I am glad to hear about research collaborations, software projects and security work.</p>
+    <a class="button" href="/contact/">Get in touch</a>
+  </section>
+</Base>

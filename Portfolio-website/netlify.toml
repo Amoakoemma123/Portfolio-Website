@@ -2,14 +2,15 @@
 # Paths here are relative to that base directory.
 
 [build]
-  # Static site: publish the base directory itself (not Portfolio-website/Portfolio-website)
-  publish = "."
-  # No build step is needed; this overrides any build command set in the Netlify UI
-  command = "echo 'Static site - no build step'"
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "24"
 
 # Serve the sitemap and robots.txt with the right content types
 [[headers]]
-  for = "/sitemap.xml"
+  for = "/sitemap-*.xml"
   [headers.values]
     Content-Type = "application/xml; charset=utf-8"
 

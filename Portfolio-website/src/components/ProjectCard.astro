@@ -1,0 +1,14 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+const { project } = Astro.props as { project: CollectionEntry<'projects'> };
+const { Content } = await render(project);
+const d = project.data;
+---
+<article class="project" data-category={d.category}>
+  <p class="meta">{d.category}{d.award && <strong>{d.award}</strong>}</p>
+  <h3>{d.title}</h3>
+  <p class="context">{d.context}</p>
+  <Content />
+  <p class="tech">{d.tech.join(', ')}</p>
+  {d.repo && <a class="more" href={d.repo} aria-label={`${d.title}: view code on GitHub`}>View code</a>}
+</article>
